@@ -1,0 +1,265 @@
+/* Navbar container */
+.navbar {
+  width: 100%;
+  /* slightly lighter than footer */
+  background-color: #2a2a2a;
+  border-bottom: 1px solid #333;
+  padding: 10px 0;
+  font-family: 'Roboto', sans-serif;
+  color: #fff;
+}
+
+.navbar-container {
+  max-width: 1000px; /* Compact width */
+  margin: 0 auto;
+  padding: 6px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* Logo */
+.logo img {
+  height: 20px; /* Increased from 10px for better visibility */
+}
+
+/* Nav Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Slightly increased spacing */
+  list-style: none;
+  font-size: 16px; /* Increased from 14px */
+  font-weight: 500;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #fff;
+  transition: color 0.3s ease;
+  font-size: 16px; /* Apply larger font to links as well */
+}
+
+/* Right-side icons */
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 14px; /* Slightly more space for clarity */
+  font-size: 16px; /* Larger font for icons */
+}
+
+/* Membership Button */
+.membership {
+  background-color: #f8d32f;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-size: 15px; /* Increased from 13px */
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.membership:hover {
+  background-color: #e6bd0f;
+}
+
+/* Remove default focus outline/blue mark for membership button and add accessible focus style */
+.membership:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(242,195,0,0.25);
+}
+
+/* Admin link styling */
+.admin-link {
+  color: #666;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Search Bar */
+.nav-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-search + .profile-wrapper {
+  margin-left: 12px;
+}
+
+.search-input {
+  padding: 8px 34px 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  outline: none;
+  width: 180px;
+  font-size: 15px; /* Increased font size */
+}
+
+.search-input:focus {
+  border-color: #f2c300;
+  box-shadow: 0 0 5px rgba(242, 195, 0, 0.3);
+}
+
+.search-icon {
+  position: absolute;
+  right: 10px;
+  color: #888;
+  pointer-events: none;
+}
+
+/* User Menu Styles */
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.user-link:hover {
+  color: #f2c300;
+}
+
+.user-icon {
+  font-size: 1rem;
+}
+
+.signout-btn {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signout-btn:hover {
+  background: #f5f5f5;
+  color: #e74c3c;
+}
+
+/* Auth Links Styles */
+.auth-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.auth-link {
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.auth-link:hover {
+  color: #f2c300;
+  background: rgba(242, 195, 0, 0.1);
+}
+
+.signup-link {
+  background: #f2c300;
+  color: white;
+}
+
+.signup-link:hover {
+  background: #e6b800;
+  color: white;
+}
+
+/* Profile icon and dropdown */
+.profile-wrapper {
+  position: relative;
+}
+
+.profile-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-btn:hover {
+  background: rgba(0,0,0,0.03);
+}
+
+.profile-icon {
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+.profile-dropdown {
+  position: absolute;
+  right: 0;
+  top: 110%;
+  background: white;
+  border: 1px solid #eee;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+  padding: 8px 0;
+  border-radius: 6px;
+  min-width: 160px;
+  z-index: 1000;
+}
+
+.dropdown-link {
+  display: block;
+  padding: 8px 16px;
+  color: #1e1e1e;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.dropdown-link:hover {
+  background: #f8f8f8;
+}
+
+.signout-link {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  color: #e74c3c;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .user-menu {
+    gap: 0.5rem;
+  }
+  
+  .user-link {
+    font-size: 0.9rem;
+  }
+  
+  .auth-links {
+    gap: 0.5rem;
+  }
+  
+  .auth-link {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+}

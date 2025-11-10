@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+feedparser
+torch
+transformers
+requests
+newsapi-python
+html5lib

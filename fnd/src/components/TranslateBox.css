@@ -1,0 +1,244 @@
+/* 🌐 Floating Translator Container */
+.translate-container {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-weight: 600;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* 🌍 Floating Circular Toggle Button */
+.translate-toggle {
+  background: linear-gradient(135deg, #0066ff, #00c6ff);
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 102, 255, 0.35);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.translate-toggle:hover {
+  transform: scale(1.08) rotate(8deg);
+  box-shadow: 0 14px 36px rgba(0, 102, 255, 0.45);
+}
+
+/* when open, slightly shift and add glow */
+.translate-toggle.open {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 44px rgba(0, 102, 255, 0.5);
+}
+
+/* 📘 Translator Box */
+.translate-box {
+  position: absolute;
+  bottom: 70px;
+  right: 0;
+  width: 360px;
+  max-width: calc(100vw - 40px);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px) saturate(160%);
+  -webkit-backdrop-filter: blur(8px) saturate(160%);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 12px 40px rgba(12, 20, 40, 0.12);
+  border: 1px solid rgba(255,255,255,0.6);
+  transition: transform 0.32s cubic-bezier(.2,.9,.2,1), opacity 0.28s ease;
+}
+
+/* header row */
+.translate-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.translate-header h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: #0b2545;
+}
+.translate-actions {
+  display: flex;
+  gap: 6px;
+}
+.small-icon {
+  background: transparent;
+  border: none;
+  color: #0b2545;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  transition: background .18s ease, color .18s ease;
+}
+.small-icon:hover {
+  background: rgba(3, 102, 214, 0.08);
+  color: #024ea2;
+}
+
+/* textarea */
+.translate-box textarea {
+  width: 100%;
+  min-height: 84px;
+  max-height: 320px;
+  border-radius: 10px;
+  border: 1px solid #e6e9ee;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  resize: none;
+  outline: none;
+  background: #fbfdff;
+  color: #0b2545;
+  transition: box-shadow .18s ease, border-color .18s ease;
+  box-sizing: border-box;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.translate-box textarea:focus {
+  border-color: #0066ff;
+  box-shadow: 0 6px 18px rgba(3,102,214,0.08);
+  background: #ffffff;
+}
+
+/* row with select and button */
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.translate-box select {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e6e9ee;
+  background: white;
+  font-weight: 600;
+  color: #0b2545;
+  outline: none;
+}
+.translate-box select:focus {
+  border-color: #0066ff;
+  box-shadow: 0 6px 18px rgba(3,102,214,0.06);
+}
+
+.translate-btn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #0066ff, #00bfff);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.translate-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  filter: grayscale(0.2);
+}
+
+/* spinner */
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* meta row */
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  color: #374151;
+}
+
+/* Error */
+.error-msg {
+  color: #b91c1c;
+  background: #fff1f0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(185,28,28,0.08);
+  font-weight: 600;
+}
+
+/* 📜 Translated Output Box with scrollbar */
+.translated-output {
+  background: #f8fbff;
+  margin-top: 6px;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: #0b2545;
+  line-height: 1.6;
+  border-left: 5px solid #0066ff;
+  font-weight: 600;
+  box-shadow: inset 0 0 10px rgba(0, 102, 255, 0.03);
+  text-align: left;
+  max-height: 160px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+/* placeholder */
+.translated-output .placeholder {
+  color: #6b7280;
+  font-weight: 600;
+}
+
+/* Custom scrollbar (WebKit) */
+.translated-output::-webkit-scrollbar {
+  width: 10px;
+}
+.translated-output::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 6px 0;
+}
+.translated-output::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg,#cfe7ff,#9fd6ff);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Firefox scrollbar */
+@-moz-document url-prefix() {
+  .translated-output {
+    scrollbar-width: thin;
+    scrollbar-color: #9fd6ff transparent;
+  }
+}
+
+/* subtle appear animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.translate-box {
+  animation: fadeInUp 200ms ease-out;
+}
+
+/* responsive tweak for small screens */
+@media (max-width: 420px) {
+  .translate-box { width: calc(100vw - 24px); right: 12px; left: 12px; bottom: 90px; }
+  .translate-toggle { padding: 12px; }
+}
